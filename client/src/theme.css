@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+
+  --font-display: "Grandstander", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+
+  --color-flame: #ff6b00;
+  --color-sun: #ffd400;
+  --color-ink: #111111;
+  --color-bark: #33240a;
+  --color-paper: #fff7e8;
+  --color-card: #fffdf7;
+  --color-debt: #c81e1e;
+  --color-won: #15803d;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fff7e8;
+  --surface: #fffdf7;
+  --text: #111111;
+  --dim: #6d5836;
+  --border: #f0dcbb;
+  --accent: #ff6b00;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #fff3da;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* The brand is a bright sunrise theme; it stays light in dark mode too so
+   the sunburst and cream surfaces never invert. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #fff7e8;
+    --surface: #fffdf7;
+    --text: #111111;
+    --dim: #6d5836;
+    --border: #f0dcbb;
+    --accent: #ff6b00;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Slow continuous rotation for the entry-screen sunburst rays. */
+@keyframes sunburst-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sunburst-spin {
+  animation: sunburst-spin 90s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunburst-spin {
+    animation: none;
+  }
+}
+
+/* Decorative falling layer (new-session / history / session screens):
+   mini cards, chips, suit glyphs and other game trinkets drift slowly
+   down behind the content. Two nested animations — the outer element
+   falls the full viewport height on a loop, the inner one sways side
+   to side and rocks a few degrees. Transform-only, ~26 tiny elements,
+   so it stays cheap on phones. */
+@keyframes decor-fall {
+  from { transform: translate3d(0, -15vh, 0); }
+  to { transform: translate3d(0, 110vh, 0); }
+}
+
+@keyframes decor-sway {
+  from { transform: translateX(-9px) rotate(-6deg); }
+  to { transform: translateX(9px) rotate(6deg); }
+}
+
+.decor-fall {
+  animation-name: decor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.decor-sway {
+  animation-name: decor-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+
+/* Reduced motion: the falling layer is removed entirely, not just
+   frozen mid-screen. */
+@media (prefers-reduced-motion: reduce) {
+  .decor-layer {
+    display: none;
+  }
+}
+
+/* Signature orange -> yellow gradient for primary actions and the wordmark. */
+.brand-gradient {
+  background-image: linear-gradient(135deg, #ff6b00 0%, #ff9e00 55%, #ffd400 100%);
+}
+
+.wordmark-gradient {
+  background-image: linear-gradient(180deg, #ffb300 0%, #ff6b00 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px #33240a;
+  paint-order: stroke fill;
+}
+

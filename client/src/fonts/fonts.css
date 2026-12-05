@@ -1,0 +1,31 @@
+/* P-POKER — self-hosted fonts. No Google Fonts runtime import.
+   Sources: ~/workspace/p-poker-logo/fonts/ (TTF) converted with
+   fontTools: Grandstander variable font pinned to wght=900, then
+   pyftsubset-equivalent (fontTools.subset) to woff2, latin + vietnamese.
+   Files: grandstander-900.woff2 (21,348 B),
+   be-vietnam-pro-400.woff2 (12,784 B), be-vietnam-pro-700.woff2 (13,652 B).
+   Verified: OS/2 weights 900/400/700, Vietnamese glyphs U+1EA0 / U+20AB present. */
+
+@font-face {
+  font-family: 'Grandstander';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./grandstander-900.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./be-vietnam-pro-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./be-vietnam-pro-700.woff2') format('woff2');
+}

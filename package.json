@@ -1,0 +1,1 @@
+{"dependencies":{"@libsql/client":"^0.15.0","zod":"^4.4.3"},"description":"P-POKER — standalone Netlify deployment (static frontend + Functions + Turso). @libsql/client version verified from the Serenitas deploy (same version installed there).","name":"p-poker-netlify","private":true,"scripts":{"db:setup":"node scripts/db-setup.mjs"},"type":"module","version":"1.0.0"}

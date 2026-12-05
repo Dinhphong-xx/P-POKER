@@ -1,0 +1,13 @@
+# Local Netlify folder
+.netlify
+node_modules/
+dist/
+*.tsbuildinfo
+*.tsbuildinfo.*
+# Internal / private — never publish
+STATUS.md
+TURSO-DB.md
+ROOM-CODE-PLAN.md
+ASSETS.md
+extracted/
+scripts/
